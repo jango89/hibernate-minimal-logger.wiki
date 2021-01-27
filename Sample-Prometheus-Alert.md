@@ -1,3 +1,4 @@
+```
 groups:
   - name: Queries are taking more time than expected
     rules:
@@ -10,3 +11,4 @@ groups:
         annotations:
           summary: "There are queries taking more time than expected"
           description: "{{ sql }} - {{ application_name }}"
+```
