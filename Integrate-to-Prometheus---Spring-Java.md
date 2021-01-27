@@ -15,20 +15,16 @@ public class HibernateMetricsConfig {
     @Scheduled(cron = "*/50 * * * * *")
     public void updateMetric() {
         MetricPublisher.INSTANCE.queryWithMaxRows()
-                .forEach((query, count) -> {
-                    new MicrometerMetricsCaptor(meterRegistry)
-                            .gaugeBuilder("sql_fetch_rows", count, value -> count.intValue())
-                            .tag("sql", query)
-                            .build();
-                });
+                .forEach((query, count) -> new MicrometerMetricsCaptor(meterRegistry)
+                        .gaugeBuilder("sql_fetch_rows", count, value -> count.intValue())
+                        .tag("sql", query)
+                        .build());
 
         MetricPublisher.INSTANCE.queryWithMaxExecutionTime()
-                .forEach((query, count) -> {
-                    new MicrometerMetricsCaptor(meterRegistry)
-                            .gaugeBuilder("sql_fetch_time", count, value -> count.intValue())
-                            .tag("sql", query)
-                            .build();
-                });
+                .forEach((query, count) -> new MicrometerMetricsCaptor(meterRegistry)
+                        .gaugeBuilder("sql_fetch_time", count, value -> count.intValue())
+                        .tag("sql", query)
+                        .build());
     }
 }
 ```
