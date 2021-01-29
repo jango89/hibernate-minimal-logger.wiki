@@ -33,11 +33,12 @@ public class App extends ResourceServerConfigurerAdapter {
 
   @Autowired
   public void setInfoProperties(ConfigurableEnvironment env) {
-    System.getProperties().put("hibernate.stats.factory", new MinimalStatisticsFactory());
     System.getProperties().put("min.hibernate.stats.query.logging.min.rows", hibernateStatsProperties.getNoOfRowsInMin());
     System.getProperties().put("min.hibernate.stats.query.logging.min.executionTime.millis", hibernateStatsProperties.getMinExecutionTimeInMillis());
     System.getProperties().put("min.hibernate.stats.metrics.publish", hibernateStatsProperties.isMetricPublishingEnabled());
     System.getProperties().put("min.hibernate.stats.logging.enabled", hibernateStatsProperties.isLoggingEnabled());
+ 
+    System.getProperties().put("hibernate.stats.factory", new MinimalStatisticsFactory());
   }
 }
 ```
