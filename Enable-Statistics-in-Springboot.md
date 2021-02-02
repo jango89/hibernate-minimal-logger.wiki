@@ -69,13 +69,13 @@ public class HibernatePropsCustomizer implements HibernatePropertiesCustomizer {
     @Override
     public void customize(Map<String, Object> hibernateProperties) {
         //Hibernate logging configs
-        System.getProperties().put("min.hibernate.stats.logging.updates.samples", hibernateStatsProperties.getUpdateSamples());
-        System.getProperties().put("min.hibernate.stats.logging.deletes.samples", hibernateStatsProperties.getInsertSamples());
-        System.getProperties().put("min.hibernate.stats.logging.inserts.samples", hibernateStatsProperties.getDeleteSamples());
+        hibernateProperties.put("min.hibernate.stats.logging.updates.samples", hibernateStatsProperties.getUpdateSamples());
+        hibernateProperties.put("min.hibernate.stats.logging.deletes.samples", hibernateStatsProperties.getInsertSamples());
+        hibernateProperties.put("min.hibernate.stats.logging.inserts.samples", hibernateStatsProperties.getDeleteSamples());
 
-        System.getProperties().put("min.hibernate.stats.logging.updates.enabled", hibernateStatsProperties.isCreateUpdateListeners());
-        System.getProperties().put("min.hibernate.stats.logging.deletes.enabled", hibernateStatsProperties.isCreateDeleteListeners());
-        System.getProperties().put("min.hibernate.stats.logging.inserts.enabled", hibernateStatsProperties.isCreateInsertListeners());
+        hibernateProperties.put("min.hibernate.stats.logging.updates.enabled", hibernateStatsProperties.isCreateUpdateListeners());
+        hibernateProperties.put("min.hibernate.stats.logging.deletes.enabled", hibernateStatsProperties.isCreateDeleteListeners());
+        hibernateProperties.put("min.hibernate.stats.logging.inserts.enabled", hibernateStatsProperties.isCreateInsertListeners());
 
         hibernateProperties.put("hibernate.integrator_provider", new ListenerIntegrator(hibernateProperties));
     }
