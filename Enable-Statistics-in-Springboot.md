@@ -73,9 +73,9 @@ public class HibernatePropsCustomizer implements HibernatePropertiesCustomizer {
         System.getProperties().put("min.hibernate.stats.logging.deletes.samples", hibernateStatsProperties.getInsertSamples());
         System.getProperties().put("min.hibernate.stats.logging.inserts.samples", hibernateStatsProperties.getDeleteSamples());
 
-        System.getProperties().put("min.hibernate.stats.logging.updates.enabled", hibernateStatsProperties.getNoOfRowsInMin());
-        System.getProperties().put("min.hibernate.stats.logging.deletes.enabled", hibernateStatsProperties.getMinExecutionTimeInMillis());
-        System.getProperties().put("min.hibernate.stats.logging.inserts.enabled", hibernateStatsProperties.isMetricPublishingEnabled());
+        System.getProperties().put("min.hibernate.stats.logging.updates.enabled", hibernateStatsProperties.isCreateUpdateListeners());
+        System.getProperties().put("min.hibernate.stats.logging.deletes.enabled", hibernateStatsProperties.isCreateDeleteListeners());
+        System.getProperties().put("min.hibernate.stats.logging.inserts.enabled", hibernateStatsProperties.isCreateInsertListeners());
 
         hibernateProperties.put("hibernate.integrator_provider", new ListenerIntegrator(hibernateProperties));
     }
