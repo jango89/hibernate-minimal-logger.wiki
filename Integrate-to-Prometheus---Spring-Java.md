@@ -25,10 +25,28 @@ public class HibernateMetricsConfig {
                         .gaugeBuilder("sql_fetch_time", count, value -> count.intValue())
                         .tag("sql", query)
                         .build());
+
+       MetricPublisher.INSTANCE.executionTimeForInserts(200)
+                .forEach((entity, count) -> new MicrometerMetricsCaptor(meterRegistry)
+                        .gaugeBuilder("sql_inserts", count, value -> count.intValue())
+                        .tag("entity", entity)
+                        .build());
+
+        MetricPublisher.INSTANCE.executionTimeForUpdates(200)
+                .forEach((entity, count) -> new MicrometerMetricsCaptor(meterRegistry)
+                        .gaugeBuilder("sql_updates", count, value -> count.intValue())
+                        .tag("entity", entity)
+                        .build());
+
+        MetricPublisher.INSTANCE.executionTimeForDeletes(200)
+                .forEach((entity, count) -> new MicrometerMetricsCaptor(meterRegistry)
+                        .gaugeBuilder("sql_deletes", count, value -> count.intValue())
+                        .tag("entity", entity)
+                        .build());
     }
 }
 ```
 
 ## NOTE
 
-The data is added to meter registry every 50 seconds and this will be later available in prometheus.
+The data is added to the meter registry every 50 seconds and this will be later available in Prometheus.
